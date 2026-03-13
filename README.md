@@ -1,81 +1,64 @@
-# Parking Lot System (LLD)
+# Parking Lot System (Low Level Design)
 
-## Problem Statement
+## Overview
 
-Design and implement a Parking Lot Management System that supports parking and unparking of vehicles, parkingTicket generation, fee calculation, and management of multiple floors and spot types.
+This project implements a **Parking Lot Management System** using object-oriented design principles.
+It supports **vehicle parking, ticket generation, unparking, and fee calculation** across multiple floors and spot types.
 
----
-
-## Requirements
-
-- **Multiple Floors:** The parking lot can have multiple floors.
-- **Parking Spots:** Each floor has multiple parking spots of different types (e.g., car, bike, truck).
-- **Vehicle Types:** Support for different vehicle types (see `vehicletype/`).
-- **Ticketing:** Generate a parkingTicket when a vehicle is parked.
-- **Unparking:** Allow vehicles to unpark and calculate the parking fee.
-- **Fee Calculation:** Support for different fee strategies (see `fee/`).
-- **Spot Allocation:** Allocate the nearest available spot of the correct type.
-- **Extensibility:** Easy to add new vehicle types, spot types, or fee strategies.
+The system is designed to be **modular and extensible**, making it easy to add new vehicle types, parking spot types, or pricing strategies.
 
 ---
 
-## Core Entities
+## Features
 
-- **ParkingLot:** Main class managing the entire parking lot, floors, and overall operations.
-- **ParkingFloor:** Represents a single floor in the parking lot, manages its spots.
-- **ParkingSpot:** Represents an individual parking spot, knows its type and occupancy.
-- **Ticket:** Represents a parking parkingTicket issued when a vehicle is parked.
-- **VehicleType (in `vehicletype/`):** Enum or classes for different vehicle types.
-- **Fee Calculation (in `fee/`):** Classes for calculating parking fees based on duration and vehicle type.
+* Multi-floor parking lot support
+* Multiple parking spot types (Car, Bike, Truck)
+* Automatic parking ticket generation
+* Vehicle unparking with fee calculation
+* Nearest available spot allocation
+* Extensible architecture for new vehicle types or fee strategies
 
 ---
 
-## Class Design
+## Core Components
+
+### ParkingLot
+
+Manages the entire parking lot including floors and tickets.
+
+### ParkingFloor
+
+Represents a parking floor and manages available parking spots.
+
+### ParkingSpot
+
+Represents an individual parking spot with its type and occupancy status.
+
+### Ticket
+
+Generated when a vehicle is parked and used during unparking.
+
+### VehicleType
+
+Enum representing supported vehicle types such as **Car, Bike, and Truck**.
+
+### Fee Strategy
+
+Handles parking fee calculation based on duration and vehicle type.
+
+---
 
 ## UML Class Diagram
 
 <img width="2029" height="1735" alt="parkinglot-class-diagram" src="https://github.com/user-attachments/assets/0228c73e-9c7b-41a4-ab47-6df32a50f881" />
 
-
-### 1. ParkingLot
-- **Methods:**
-  - `parkVehicle(Vehicle vehicle)`
-  - `unparkVehicle(String ticketId)`
-  - `addFloor(ParkingFloor floor)`
-  - `getAvailableSpots()`
-- **Fields:** List of floors, mapping of tickets, etc.
-
-### 2. ParkingFloor
-- **Methods:**
-  - `getAvailableSpot(VehicleType type)`
-  - `parkVehicle(Vehicle vehicle)`
-  - `unparkVehicle(String spotId)`
-- **Fields:** List of spots, floor number.
-
-### 3. ParkingSpot
-- **Methods:**
-  - `isAvailable()`
-  - `assignVehicle(Vehicle vehicle)`
-  - `removeVehicle()`
-- **Fields:** Spot ID, type, current vehicle.
-
-### 4. Ticket
-- **Fields:** Ticket ID, vehicle info, entry time, spot info.
-
-### 5. VehicleType (in `vehicletype/`)
-- Enum or classes for vehicle types (Car, Bike, Truck, etc.)
-
-### 6. Fee Calculation (in `fee/`)
-- **Methods:** `calculateFee(Ticket parkingTicket, Date exitTime)`
-- **Extensible:** Add new strategies for fee calculation.
-
 ---
 
 ## Design Patterns Used
 
-- **Strategy Pattern:** For fee calculation strategies.
-- **Factory Pattern:** (If used) For creating vehicles or spots.
-- **Singleton Pattern:** (If used) For ParkingLot instance.
+* **Strategy Pattern** – for parking fee calculation
+* **Factory Pattern** – for creating vehicles or parking spots
+* **Singleton Pattern** – for managing the ParkingLot instance
 
 ---
 
@@ -83,23 +66,39 @@ Design and implement a Parking Lot Management System that supports parking and u
 
 ```java
 ParkingLot lot = new ParkingLot();
-lot.addFloor(new ParkingFloor(...));
-Ticket parkingTicket = lot.parkVehicle(new Car("KA-01-1234"));
-lot.unparkVehicle(parkingTicket.getId());
+
+lot.addFloor(new ParkingFloor());
+
+Ticket ticket = lot.parkVehicle(new Car("KA-01-1234"));
+
+lot.unparkVehicle(ticket.getId());
 ```
 
 ---
 
-## Demo
+## Project Structure
 
-See `ParkingLotDemo.java` for a sample usage of the parking lot system.
+```
+ParkingLot-System
+│
+├── parkinglot/
+├── parkingfloor/
+├── parkingspot/
+├── vehicletype/
+├── fee/
+└── ParkingLotDemo.java
+```
 
 ---
 
-## Extending the Framework
+## How to Extend
 
-- **Add a new vehicle type:** Update or add to `vehicletype/`.
-- **Add a new fee strategy:** Implement a new class in `fee/`.
-- **Add new spot types or floors:** Extend `ParkingSpot` or `ParkingFloor`.
+* Add new vehicle types in **vehicletype/**
+* Add new pricing strategies in **fee/**
+* Extend parking spot or floor classes for new functionality
 
 ---
+
+## Purpose
+
+This project was built to **practice Low Level Design (LLD)** concepts including object modeling, extensibility, and design patterns.
